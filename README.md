@@ -10,6 +10,24 @@
 The model translates. tradforge does everything else: it finds the texts in your files, drives the model, **checks every
 single translation**, remembers what is done, survives interruptions, and writes clean translated files.
 
+## At a glance
+
+- **What it does**: translates the texts of a game, a mod or an application with a local (Ollama) or cloud model,
+  without breaking placeholders, tags or the structure of the files.
+- **Proof**: a *Project Zomboid* mod of about 98,000 sentences, translated in about 17 hours, 0.03 % rejected by
+  the validation ([case study](#case-study)).
+- **Try it**: `npm ci && npm run build && npm link`, then `tradforge translate` in your project ([quick start](#quick-start)).
+- **Desktop app** (preview): four screens, project, settings, translation and review, in a portable Windows `.exe`.
+- **Limits**: written down in [Limitations](#limitations).
+
+![The review screen of the desktop application](docs/images/desktop-review.jpg)
+
+**How it was built.** I designed the translation rules and the architecture (a pure core with adapters) while
+translating that mod, then used Claude Code intensively to extend tradforge to other file formats: for each one, I
+checked how the format works and set the rules Claude had to follow, and every format is covered by tests. The desktop
+application was built by Claude from my requirements; I focused on its tests and on keeping the same architecture, so
+the code stays easy to explore.
+
 ```text
 $ tradforge translate
 Translating 2,481 texts (96,320 characters) with mistral-small, 20 per batch...

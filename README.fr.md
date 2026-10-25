@@ -11,6 +11,26 @@ propre ordinateur, en vous assurant que le résultat ne casse rien.**
 Le modèle traduit. tradforge fait tout le reste : il trouve les textes dans vos fichiers, pilote le modèle, **vérifie
 chaque traduction**, retient ce qui est fait, survit aux interruptions et écrit des fichiers traduits propres.
 
+## En bref
+
+- **Ce qu'il fait** : traduit les textes d'un jeu, d'un mod ou d'une application avec un modèle local (Ollama) ou dans
+  le cloud, sans casser les variables, les balises ni la structure des fichiers.
+- **La preuve** : un mod de *Project Zomboid* d'environ 98 000 phrases, traduit en 17 heures environ, 0,03 % rejetées
+  par la validation ([étude de cas](#étude-de-cas)).
+- **L'essayer** : `npm ci && npm run build && npm link`, puis `tradforge translate` dans votre projet
+  ([démarrage rapide](#démarrage-rapide)).
+- **Application de bureau** (aperçu) : quatre écrans, projet, réglages, traduction et relecture, dans un `.exe`
+  Windows portable.
+- **Limites** : décrites noir sur blanc dans [Limites](#limites).
+
+![L'écran de relecture de l'application de bureau](docs/images/desktop-review.jpg)
+
+**Comment il a été construit.** J'ai conçu les règles de traduction et l'architecture (un cœur pur et des adaptateurs)
+en traduisant ce mod, puis j'ai fait travailler Claude Code intensivement pour étendre tradforge à d'autres formats de
+fichiers : pour chacun, j'ai vérifié son fonctionnement et fixé les règles à respecter, et chaque format est couvert par
+des tests. L'application de bureau a été construite par Claude à partir de mes exigences ; j'ai surtout veillé à ses
+tests et à garder la même architecture, pour que le code reste facile à explorer.
+
 ```text
 $ tradforge translate
 Translating 2,481 texts (96,320 characters) with mistral-small, 20 per batch...
