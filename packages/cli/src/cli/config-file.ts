@@ -137,7 +137,7 @@ export function renderConfig(draft: ConfigDraft): string {
   "workDir": ".tradforge",
 
   // Files to translate. Formats: "json", "yaml", "markdown", "html", "docx" (Word), "pptx" (PowerPoint),
-  // "xlsx" (Excel), "odt" (OpenDocument), "lua", "po" (gettext), "xliff", "android" (res/values/strings.xml),
+  // "xlsx" (Excel), "odt" (OpenDocument), "pdf", "lua", "po" (gettext), "xliff", "android" (res/values/strings.xml),
   // "ios-strings" (Apple .strings), "xcstrings" (Xcode catalogs, translated in place), "properties" (Java),
   // "resx" (.NET), "arb" (Flutter), "srt", "vtt", "renpy" (Ren'Py scripts), "zomboid-txt" (Project Zomboid Build 41
   // tables), "paradox-yml" (Paradox localisation), "rimworld-xml" (RimWorld language files).
@@ -150,6 +150,7 @@ export function renderConfig(draft: ConfigDraft): string {
   // "output.encoding": "utf-8" (default), "utf-8-bom", "utf-16le", "windows-1252"... for games that expect one.
   // "asciiOnly": escape accents, for games that display UTF-8 badly.
   // "untranslated": "keep-source" or "omit" (JSON keys only).
+  // "images": true (PDF) also translates the text of pictures; needs: npm install tesseract.js @tesseract.js-data/eng
   "sources": ${indent(JSON.stringify(sources, null, 2), "  ")},
 
   // Local model served by Ollama (https://ollama.com). Install it with: ollama pull mistral-small

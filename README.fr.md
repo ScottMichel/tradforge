@@ -99,6 +99,13 @@ traduction d'un gros mod de jeu (voir [l'étude de cas](#étude-de-cas)) et tran
 Envie de voir d'abord ? Le dossier [`packages/cli/examples/game`](packages/cli/examples/game) est un petit jeu avec une interface en JSON et des
 dialogues en Lua : `cd packages/cli/examples/game`, puis `tradforge translate --dry-run`.
 
+Un PDF ? [`packages/cli/examples/manual`](packages/cli/examples/manual) est un court manuel d'atelier d'une moto
+fictive, écrit pour cet exemple : [`ember-900.pdf`](packages/cli/examples/manual/ember-900.pdf) et sa traduction par
+tradforge avec un modèle local, [`ember-900.fr.pdf`](packages/cli/examples/manual/ember-900.fr.pdf), texte de son
+bandeau d'avertissement et de son organigramme compris (six traductions corrigées à la relecture).
+
+![L'organigramme du manuel d'exemple, en anglais et traduit en français](docs/images/pdf-example.jpg)
+
 ## Application de bureau (aperçu)
 
 Le même travail sans ligne de commande, en quatre écrans : **Projet** (ouvrir un dossier ou un seul fichier, choisir les formats trouvés
@@ -175,11 +182,12 @@ langues et les sources sont obligatoires.
 | Réglage | Signification | Par défaut |
 | --- | --- | --- |
 | `workDir` | Dossier de la mémoire de traduction. **À versionner** : il contient tout le travail. | `.tradforge` |
-| `sources[].format` | `json`, `yaml`, `markdown`, `html`, `docx`, `pptx`, `xlsx`, `odt`, `lua`, `po`, `xliff`, `android`, `ios-strings`, `xcstrings`, `properties`, `resx`, `arb`, `srt`, `vtt`, `renpy`, `zomboid-txt`, `paradox-yml` ou `rimworld-xml` (voir [Formats pris en charge](#formats-pris-en-charge)) | obligatoire |
+| `sources[].format` | `json`, `yaml`, `markdown`, `html`, `docx`, `pptx`, `xlsx`, `odt`, `pdf`, `lua`, `po`, `xliff`, `android`, `ios-strings`, `xcstrings`, `properties`, `resx`, `arb`, `srt`, `vtt`, `renpy`, `zomboid-txt`, `paradox-yml` ou `rimworld-xml` (voir [Formats pris en charge](#formats-pris-en-charge)) | obligatoire |
 | `sources[].include` | Motifs de fichiers, relatifs au fichier de configuration | obligatoire |
 | `sources[].priority` | Plus petit = traduit en premier (peut être négatif) | `0` |
 | `sources[].context` | Indique au modèle comment les textes sont utilisés | aucun |
 | `sources[].group` | Quels textes vont ensemble et restent dans un même lot : `auto` (même objet JSON ; lignes Lua sans ligne vide entre elles), `none`, `file`, ou `{ "keyPattern": "^Dialog_(\\w+)_" }` (clés ayant le même premier groupe capturé) | `auto` |
+| `sources[].images` | Traduire aussi le texte dessiné dans les images d'un PDF (bandeaux, schémas, organigrammes), lu par reconnaissance de texte. Demande `npm install tesseract.js @tesseract.js-data/eng` (les données de la langue source : `fra`, `deu`…) ; chaque image est lue une seule fois et gardée dans `pictures.json` du dossier de travail | `false` |
 | `sources[].encoding` | Encodage des fichiers source : `auto` (marque d'ordre des octets, puis UTF-8 valide, puis `windows-1252`), `utf-8`, `windows-1251`… | `auto` |
 | `sources[].output.path` | Où écrire les traductions. `{dir}`, `{name}`, `{ext}` viennent du fichier source ; `{stem}` est le nom sans son suffixe de langue (`UI_EN` → `UI`) ; `{lang}` est la langue cible, `{LANG}` la même en majuscules, `{language}` son nom anglais (`french`) | `{dir}/{name}.{lang}{ext}` |
 | `sources[].output.asciiOnly` | Échappe les accents (`é` → `\u00e9` en JSON, `\195\169` en Lua) pour les programmes qui lisent mal l'UTF-8 | `false` |
@@ -222,6 +230,7 @@ langues et les sources sont obligatoires.
 | **PowerPoint** `.pptx` (`pptx`) | chaque paragraphe des diapositives (zones de texte, formes, tableaux), puis les notes de l'orateur, comme pour Word ; un groupe par diapositive ; dispositions et masques ignorés | `expose.fr.pptx`, comme pour Word |
 | **Excel** `.xlsx` (`xlsx`) | les chaînes partagées (une traduction pour toutes les cellules qui l'affichent), le texte riche avec ses mises en forme en balises, les chaînes en ligne des feuilles et les zones de texte des dessins ; nombres, formules et chaînes sans lettres ignorés | `outils.fr.xlsx` : chaînes sur place, ordre et nombre conservés ; noms des feuilles intacts, car les formules s'y réfèrent |
 | **Texte OpenDocument** `.odt` (`odt`) | chaque paragraphe et titre du corps, puis les en-têtes et pieds de page ; spans et liens en balises, tabulations, champs et notes en `<x1/>` ; espaces lus comme ODF les lit | `manuel.fr.odt` : textes sur place, espaces conservés avec `<text:s/>`, langue renseignée, `mimetype` gardé en premier et non compressé |
+| **PDF** `.pdf` (`pdf`) | chaque paragraphe, titre, élément de liste et cellule de tableau : l'arbre de structure d'un PDF balisé (Word, LibreOffice) dit quels textes vont ensemble, sinon les lignes sont regroupées par position ; autres mises en forme en balises (`<g1>gras</g1>`) ; étiquettes de liste (`1.`, `•`) et numéros de page d'une table des matières laissés tels quels ; textes sans lettre, texte incliné et scans (sans texte) ignorés | `manuel.fr.pdf`, une mise à jour incrémentale de la source : chaque texte retiré de sa page et sa traduction dessinée à sa place, avec les polices du document (trouvées parmi les polices installées et embarquées en sous-ensembles, accents compris), ses couleurs, son alignement et ses soulignements ; une traduction plus longue occupe l'espace libre en dessous, puis rétrécit (jusqu'à 60 %) ; images, dessins, liens et balisage conservés ; langue renseignée. Avec `"images": true`, les mots d'une image sont effacés avec la couleur qui les entoure et leur traduction dessinée par-dessus, partout où l'image est utilisée |
 | **SubRip** `.srt` (`srt`), **WebVTT** `.vtt` (`vtt`) | un texte par réplique, les répliques à moins de 2 s d'écart regroupées en scène ; balises, codes `{\an8}`, blocs NOTE/STYLE | textes remplacés sur place, numéros et minutages intacts ; `film.en.srt` → `film.fr.srt` |
 
 ### Dialectes de moteurs et de jeux
@@ -363,6 +372,11 @@ des textes écrits pour tradforge.
   l'attribut se chevaucheraient.
 - Word : les paragraphes avec des modifications suivies et les textes des zones de texte ne sont pas encore traduits.
 - Excel : les noms des feuilles et les commentaires ne sont pas traduits (les formules s'appuient sur les noms).
+- PDF : le texte qui fait partie d'une image n'est traduit qu'avec `"images": true`, dans les images 8 bits (pas
+  encore les photos JPEG), et seulement si sa traduction tient dans l'image (jusqu'à 45 % de sa taille) ; une page scannée n'est pas traduite, et rien ne bouge sur la page : une traduction qui demande plus de place que son bloc et l'espace libre en dessous rétrécit.
+  Les polices du document doivent être installées (sinon une police courante comme Arial les remplace) ; les
+  caractères sont dessinés un à un, sans la mise en forme qu'exigent l'arabe ou les écritures indiennes. Les liens
+  gardent leur zone cliquable d'origine, et les fichiers chiffrés sont refusés.
 - OpenDocument : les paragraphes des notes et des cadres, et ceux avec des modifications suivies, ne sont pas encore
   traduits.
 - Les messages ICU (`{count, plural, one {...} other {...}}`, dans les fichiers `.arb` et XLIFF) sont envoyés tels

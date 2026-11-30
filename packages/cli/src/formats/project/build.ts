@@ -4,16 +4,20 @@ import { compareCodeUnits } from "../../core/compare.js";
 import type { TradforgeConfig } from "../../core/config.js";
 import type { TranslationMemory } from "../../core/memory.js";
 import { isBinary } from "../../core/reader.js";
-import type { WriterOutput } from "../../core/writer.js";
+import type { FontSource, WriterOutput } from "../../core/writer.js";
 import { writeFileAtomic } from "../../storage/atomic.js";
 import { decodeText, EncodingError, encodeText } from "../../storage/encoding.js";
+import { systemFonts } from "../../storage/fonts.js";
 import { readBytesIfExists } from "../../storage/read.js";
 import { writerFor } from "../registry.js";
+import { projectPictures } from "./pictures.js";
 import { listProjectFiles, OutputError } from "./project.js";
 
 export interface BuildOptions {
   /** Replace outputs even when the new version is much smaller. */
   readonly force?: boolean;
+  /** Fonts for the formats that draw their text (PDF): the fonts installed on the computer by default. */
+  readonly fonts?: FontSource;
 }
 
 export interface BuiltFile {
@@ -50,6 +54,8 @@ export async function buildProject(
   options: BuildOptions = {},
 ): Promise<BuiltFile[]> {
   const translate = (source: string) => memory.get(source)?.target;
+  const fonts = options.fonts ?? systemFonts();
+  const pictures = await projectPictures(root, config);
 
   const plans: PlannedFile[] = [];
   const unencodable: string[] = [];
@@ -62,7 +68,12 @@ export async function buildProject(
     let bytes: Uint8Array;
     try {
       if (isBinary(writer)) {
-        const written = writer.write({ ...input, bytes: sourceBytes });
+        const written = writer.write({
+          ...input,
+          bytes: sourceBytes,
+          fonts,
+          ...(source.images && pictures !== undefined ? { pictures } : {}),
+        });
         result = written;
         bytes = written.bytes; // a binary file has no text encoding
       } else {
@@ -75,7 +86,13 @@ export async function buildProject(
       unencodable.push(`  - ${output}: ${error.message}`);
       continue;
     }
-    plans.push({ file, output, result, bytes, existing: await readBytesIfExists(path.join(root, output)) });
+    plans.push({
+      file,
+      output,
+      result,
+      bytes,
+      existing: await readBytesIfExists(path.join(root, output)),
+    });
   }
   if (unencodable.length > 0) {
     throw new OutputError(
@@ -95,7 +112,13 @@ export async function buildProject(
       await mkdir(path.dirname(target), { recursive: true });
       await writeFileAtomic(target, bytes);
     }
-    report.push({ source: file, output, translated: result.translated, untranslated: result.untranslated, written });
+    report.push({
+      source: file,
+      output,
+      translated: result.translated,
+      untranslated: result.untranslated,
+      written,
+    });
   }
   return report;
 }

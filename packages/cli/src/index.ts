@@ -112,6 +112,9 @@ export type {
   BinaryWriter,
   BinaryWriterInput,
   BinaryWriterOutput,
+  FontFile,
+  FontRequest,
+  FontSource,
   Writer,
   WriterInput,
   WriterOutput,
@@ -157,6 +160,9 @@ export type { OdtParagraph } from "./formats/documents/odt/paragraphs.js";
 export { odtParagraphs, writeOdtParagraph } from "./formats/documents/odt/paragraphs.js";
 export { odtParts, odtReader } from "./formats/documents/odt/reader.js";
 export { odtWriter } from "./formats/documents/odt/writer.js";
+export { PdfDocument, PdfError } from "./formats/documents/pdf/document.js";
+export { pdfReader } from "./formats/documents/pdf/reader.js";
+export { PdfWriteError, pdfWriter } from "./formats/documents/pdf/writer.js";
 export { pptxReader, slideParts } from "./formats/documents/pptx/reader.js";
 export { pptxWriter } from "./formats/documents/pptx/writer.js";
 export { workbookParts, xlsxReader } from "./formats/documents/xlsx/reader.js";
@@ -192,6 +198,7 @@ export {
   withFormatPlaceholders,
   writerFor,
 } from "./formats/registry.js";
+export { TrueTypeFont } from "./formats/shared/fonts/truetype.js";
 export type { Dialect, Paragraph } from "./formats/shared/office/paragraphs.js";
 export {
   DRAWING,
@@ -226,6 +233,7 @@ export { estimateUsage } from "./providers/usage.js";
 export { writeFileAtomic } from "./storage/atomic.js";
 export { CsvError } from "./storage/csv.js";
 export { decodeText, EncodingError, encodeText } from "./storage/encoding.js";
+export { folderFonts, systemFonts } from "./storage/fonts.js";
 export { editJsonc } from "./storage/jsonc.js";
 export { loadMemory, MemoryFileError, memoryFilePath, saveMemory } from "./storage/memory-store.js";
 export type { ImportResult, ReviewStatus } from "./storage/review.js";

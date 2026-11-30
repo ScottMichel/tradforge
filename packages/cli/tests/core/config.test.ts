@@ -32,6 +32,7 @@ describe("parseConfig", () => {
           include: ["locales/en/*.json"],
           priority: 0,
           group: "auto",
+          images: false,
           output: {
             path: "{dir}/{name}.{lang}{ext}",
             asciiOnly: false,
@@ -183,8 +184,25 @@ describe("parseConfig", () => {
         group: "auto",
         encoding: "auto",
         output: DEFAULT_OUTPUT,
+        images: false,
       },
-      { format: "json", include: ["ui/*.json"], priority: 5, group: "auto", encoding: "auto", output: DEFAULT_OUTPUT },
+      {
+        format: "json",
+        include: ["ui/*.json"],
+        priority: 5,
+        group: "auto",
+        encoding: "auto",
+        output: DEFAULT_OUTPUT,
+        images: false,
+      },
+    ]);
+  });
+
+  it("reads the text of pictures only when a source asks for it", () => {
+    const config = parseConfig({ ...minimal, sources: [{ format: "pdf", include: ["*.pdf"], images: true }] });
+    expect(config.sources[0]?.images).toBe(true);
+    expect(problemPaths({ ...minimal, sources: [{ format: "pdf", include: ["*.pdf"], images: "yes" }] })).toEqual([
+      "sources[0].images",
     ]);
   });
 

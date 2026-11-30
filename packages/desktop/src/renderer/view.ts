@@ -21,6 +21,7 @@ const FORMAT_LABELS: Readonly<Record<string, string | ((names: FormatNames) => s
   pptx: "PowerPoint",
   xlsx: "Excel",
   odt: "OpenDocument",
+  pdf: "PDF",
   lua: "Lua",
   po: "gettext",
   xliff: "XLIFF",

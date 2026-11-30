@@ -1,0 +1,32 @@
+{
+  // A workshop manual in PDF, with text in its pictures (a warning banner, a flowchart).
+  // Every text and picture was written for this example: the Ember 900 is a fictional motorcycle.
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+
+  "sources": [
+    {
+      "format": "pdf",
+      "include": ["ember-900.pdf"],
+      // Also translate the text of the pictures: npm install tesseract.js @tesseract.js-data/eng
+      "images": true,
+      "output": { "path": "{name}.{lang}{ext}" }
+    }
+  ],
+
+  "translation": {
+    "instructions": "Workshop manual of a motorcycle, for mechanics. Precise technical French; procedures in the imperative mood, addressed with vous. Titles take a capital on their first word only. Removal = Dépose, Installation = Repose, Inspection = Contrôle, Renewal = Remplacement. Numbers in French format (0,8 mm, 10 000 km). Text written in capitals stays in capitals. A stand is a béquille d'atelier.",
+    "glossary": {
+      "brake caliper": "étrier de frein",
+      "brake pad": "plaquette de frein",
+      "feeler gauge": "jeu de cales",
+      "spark plug": "bougie",
+      "starter relay": "relais de démarreur",
+      "squarely": "bien droit",
+      "warning": "avertissement",
+      "ground strap": "tresse de masse"
+    }
+  },
+
+  "validation": { "glossary": true }
+}

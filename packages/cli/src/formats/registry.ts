@@ -17,6 +17,7 @@ import { docxFormat } from "./documents/docx/format.js";
 import { htmlFormat } from "./documents/html/format.js";
 import { markdownFormat } from "./documents/markdown/format.js";
 import { odtFormat } from "./documents/odt/format.js";
+import { pdfFormat } from "./documents/pdf/format.js";
 import { pptxFormat } from "./documents/pptx/format.js";
 import { xlsxFormat } from "./documents/xlsx/format.js";
 import type { FormatDescriptor } from "./format.js";
@@ -40,6 +41,7 @@ export const FORMATS = {
   markdown: markdownFormat,
   odt: odtFormat,
   "paradox-yml": paradoxFormat,
+  pdf: pdfFormat,
   po: poFormat,
   pptx: pptxFormat,
   properties: propertiesFormat,

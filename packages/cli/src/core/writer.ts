@@ -1,4 +1,5 @@
 import type { OutputConfig, SourceFormat } from "./config.js";
+import type { PictureTexts } from "./pictures.js";
 
 export interface WriterInput {
   /** Source file path, relative to the project root (for error messages). */
@@ -20,9 +21,37 @@ export interface WriterOutput {
   readonly untranslated: number;
 }
 
+/** A font a document asks for: by PostScript name first, then by family and style. */
+export interface FontRequest {
+  /** "SegoeUI-Bold", "ArialMT". */
+  readonly postScriptName: string;
+  /** "SegoeUI", "Arial": spaces do not count. */
+  readonly family: string;
+  readonly bold: boolean;
+  readonly italic: boolean;
+}
+
+/** A font file: TrueType, OpenType, or a collection and the index of the font inside it. */
+export interface FontFile {
+  readonly bytes: Uint8Array;
+  readonly index: number;
+}
+
+/**
+ * Port: the fonts a writer may embed, for formats that draw their text themselves (PDF). The fonts installed on
+ * the computer, in practice; a set of test fonts in the tests.
+ */
+export interface FontSource {
+  readonly find: (request: FontRequest) => FontFile | undefined;
+}
+
 /** What a binary writer receives: the bytes of the source file instead of its text. */
 export interface BinaryWriterInput extends Omit<WriterInput, "content"> {
   readonly bytes: Uint8Array;
+  /** Fonts to draw translated text with. Without them, a PDF writer cannot write. */
+  readonly fonts?: FontSource;
+  /** The text found in pictures, when the source asks for it ("images": true). */
+  readonly pictures?: PictureTexts;
 }
 
 export interface BinaryWriterOutput extends Omit<WriterOutput, "content"> {

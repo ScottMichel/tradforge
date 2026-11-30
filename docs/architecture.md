@@ -23,7 +23,7 @@ The desktop application (`packages/desktop`) is one more adapter that drives the
 | --- | --- | --- |
 | `Reader` — extract texts from one text file | JSON, YAML, Lua, gettext, XLIFF, Android, Apple, Java, .NET, Flutter, subtitles, game formats, Markdown, HTML | `src/formats/<format>/reader.ts` |
 | `Writer` — write the translated version of one text file | the same formats | `src/formats/<format>/writer.ts` |
-| `BinaryReader`, `BinaryWriter` — the same, on bytes | Word, PowerPoint, Excel, OpenDocument (ZIP archives of XML) | `src/formats/<format>/` |
+| `BinaryReader`, `BinaryWriter` — the same, on bytes | Word, PowerPoint, Excel, OpenDocument (ZIP archives of XML), PDF | `src/formats/<format>/` |
 | `Provider` — translate a batch of texts, judge back-translations | Ollama, OpenAI-compatible APIs, Claude, Gemini, DeepL, mock | `src/providers/<engine>/provider.ts` |
 | — | Translation memory on disk, CSV review | `src/storage` |
 | — | Command line (drives the core) | `src/cli` |

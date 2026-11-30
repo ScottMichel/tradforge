@@ -5,6 +5,24 @@ All notable changes to tradforge are documented in this file. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `pdf` format: PDF documents. Paragraphs, headings, list items and table cells are read from the structure tree of
+  a tagged PDF (as Word exports them), or grouped by position; formats become tags, list labels and the page numbers
+  of a table of contents stay. The translated PDF is an incremental update of the source: each text is taken out of
+  its page and its translation drawn in its place with the document's fonts (found among the installed fonts,
+  embedded as subsets with their accents), colours, alignment and underlines, using the free space below before
+  getting smaller. Pictures, drawings, links and tags are kept. Everything is read and written by tradforge itself:
+  PDF objects and cross-reference streams, compression filters, fonts and CMaps, TrueType subsets.
+- `sources[].images`: the text drawn in the pictures of a PDF (banners, diagrams, flowcharts) is read by text
+  recognition and translated too. The words are erased with the colour around them and the translation drawn over
+  the picture, wherever it is used. Text recognition is tesseract.js, an optional dependency installed only by those
+  who need it; each picture is read once and kept in `pictures.json` of the work directory. A second reading, without
+  the words already found and the lines of the drawing, finds the small labels of diagrams.
+- `examples/manual`: a short workshop manual in PDF, written for the example, with its French translation.
+- The build looks for fonts among the fonts installed on the computer (Windows, macOS, Linux), for the formats that
+  draw their text.
+
 ## [0.63.0] - 2026-10-23
 
 First published version: everything since the start of the project. The minor number counts the features.

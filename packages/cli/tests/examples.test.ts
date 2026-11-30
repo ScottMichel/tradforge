@@ -17,3 +17,14 @@ describe("the example project", () => {
     expect(sources).not.toContain("media/ui/portraits/guard.png");
   });
 });
+
+describe("the example manual", () => {
+  it("reads the PDF page by page: headings, each step of a list, each cell of the table", async () => {
+    const project = await openProject(path.join(import.meta.dirname, "..", "examples", "manual"));
+    const sources = (await extractSegments(project.root, project.config)).map((segment) => segment.source);
+    expect(sources).toContain("Front Brake Pads - Removal");
+    expect(sources).toContain("1. Remove the two bolts securing the brake caliper to the fork leg.");
+    expect(sources).toContain("2. Ease the caliper off the brake disc, taking care not to damage the brake hose.");
+    expect(sources).toContain("Front wheel spindle");
+  });
+});

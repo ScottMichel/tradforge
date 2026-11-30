@@ -1,6 +1,7 @@
 import type { ProviderConfig } from "../../core/config.js";
 import { type ProgressEvent, planRequests, selectSegments, translateSegments } from "../../core/pipeline.js";
 import { extractSegments } from "../../formats/project/extract.js";
+import { readProjectPictures, readsPictures } from "../../formats/project/pictures.js";
 import { createProvider } from "../../providers/factory.js";
 import { estimateUsage, type UsageEstimate } from "../../providers/usage.js";
 import { loadMemory, memoryFilePath, saveMemory } from "../../storage/memory-store.js";
@@ -9,6 +10,9 @@ import { formatCount, formatDuration, plural, quote } from "../format.js";
 import { displayPath, projectOf } from "../project.js";
 import { onlyIn, parseLimit } from "../selection.js";
 import { roughAmount } from "../usage.js";
+
+/** A progress line every this many pictures read. */
+const PICTURE_PROGRESS = 50;
 
 /** Texts listed by a dry run: enough to check the selection. */
 const DRY_RUN_PREVIEW = 10;
@@ -23,6 +27,21 @@ export const translateCommand: Command = {
     const { io, options } = context;
     const limit = parseLimit(options.limit); // usage errors first, before touching any file
     const { root, config, workDir } = await projectOf(context);
+    if (readsPictures(config)) {
+      // the text of pictures is read first (once per picture, kept in the work directory)
+      const { read } = await readProjectPictures(root, config, {
+        onProgress: ({ done, total }) => {
+          if (done === 1) io.out(`Reading the text of ${plural(total, "picture")}...`);
+          if (done % PICTURE_PROGRESS === 0 || done === total)
+            io.out(`  ${formatCount(done)}/${formatCount(total)} pictures read`);
+        },
+        ...(io.signal !== undefined ? { signal: io.signal } : {}),
+      });
+      if (io.signal?.aborted === true) {
+        io.out(`Interrupted: ${plural(read, "picture")} read, progress saved. Run the same command to resume.`);
+        return EXIT.interrupted;
+      }
+    }
     const all = await extractSegments(root, config);
     const segments = options.only === undefined ? all : onlyIn(all, options.only);
     const memory = await loadMemory(workDir, config);

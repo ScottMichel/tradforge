@@ -92,6 +92,13 @@ into guarantees:
 Want to see it first? The [`packages/cli/examples/game`](packages/cli/examples/game) folder is a tiny game with a JSON interface and Lua
 dialogues: `cd packages/cli/examples/game`, then `tradforge translate --dry-run`.
 
+A PDF? [`packages/cli/examples/manual`](packages/cli/examples/manual) is a short workshop manual of a fictional
+motorcycle, written for this example: [`ember-900.pdf`](packages/cli/examples/manual/ember-900.pdf) and its
+translation by tradforge with a local model, [`ember-900.fr.pdf`](packages/cli/examples/manual/ember-900.fr.pdf),
+including the text of its warning banner and its flowchart (six translations corrected in review).
+
+![The flowchart of the example manual, in English and translated into French](docs/images/pdf-example.jpg)
+
 ## Desktop application (preview)
 
 The same work without a command line, in four screens: **Project** (open a folder or a single file, choose the formats found),
@@ -166,11 +173,12 @@ sources are required.
 | Setting | Meaning | Default |
 | --- | --- | --- |
 | `workDir` | Where the translation memory lives. **Worth committing**: it holds all the work. | `.tradforge` |
-| `sources[].format` | `json`, `yaml`, `markdown`, `html`, `docx`, `pptx`, `xlsx`, `odt`, `lua`, `po`, `xliff`, `android`, `ios-strings`, `xcstrings`, `properties`, `resx`, `arb`, `srt`, `vtt`, `renpy`, `zomboid-txt`, `paradox-yml` or `rimworld-xml` (see [Supported formats](#supported-formats)) | required |
+| `sources[].format` | `json`, `yaml`, `markdown`, `html`, `docx`, `pptx`, `xlsx`, `odt`, `pdf`, `lua`, `po`, `xliff`, `android`, `ios-strings`, `xcstrings`, `properties`, `resx`, `arb`, `srt`, `vtt`, `renpy`, `zomboid-txt`, `paradox-yml` or `rimworld-xml` (see [Supported formats](#supported-formats)) | required |
 | `sources[].include` | Glob patterns, relative to the configuration file | required |
 | `sources[].priority` | Lower is translated first (may be negative) | `0` |
 | `sources[].context` | Tells the model how the texts are used | none |
 | `sources[].group` | Which texts belong together and stay in one batch: `auto` (same JSON object; Lua lines with no blank line between them), `none`, `file`, or `{ "keyPattern": "^Dialog_(\\w+)_" }` (keys with the same first capture group) | `auto` |
+| `sources[].images` | Also translate the text drawn in the pictures of a PDF (banners, diagrams, flowcharts), read by text recognition. Needs `npm install tesseract.js @tesseract.js-data/eng` (the data of the source language: `fra`, `deu`...); each picture is read once and kept in `pictures.json` of the work directory | `false` |
 | `sources[].encoding` | Encoding of the source files: `auto` (byte order mark, then valid UTF-8, then `windows-1252`), `utf-8`, `windows-1251`... | `auto` |
 | `sources[].output.path` | Where to write translations. `{dir}`, `{name}`, `{ext}` come from the source file; `{stem}` is the name without its language suffix (`UI_EN` → `UI`); `{lang}` is the target language, `{LANG}` the same in capitals, `{language}` its English name (`french`) | `{dir}/{name}.{lang}{ext}` |
 | `sources[].output.asciiOnly` | Escape accents (`é` → `\u00e9` in JSON, `\195\169` in Lua) for programs that read UTF-8 badly | `false` |
@@ -213,6 +221,7 @@ sources are required.
 | **PowerPoint** `.pptx` (`pptx`) | every paragraph of the slides (text boxes, shapes, tables), then the speaker notes, as in Word; one group per slide; layouts and masters left out | `talk.fr.pptx`, as for Word |
 | **Excel** `.xlsx` (`xlsx`) | the shared strings (one translation for every cell that shows it), rich text with its formats as tags, the inline strings of the sheets and the text boxes of the drawings; numbers, formulas and strings without letters left out | `tools.fr.xlsx`: strings in place, their order and count kept; sheet names untouched, since formulas refer to them |
 | **OpenDocument text** `.odt` (`odt`) | every paragraph and heading of the body, then the headers and footers; spans and links as tags, tabs, fields and notes as `<x1/>`; spaces read as ODF reads them | `manual.fr.odt`: texts in place, spaces kept with `<text:s/>`, the language set, the `mimetype` kept first and stored |
+| **PDF** `.pdf` (`pdf`) | every paragraph, heading, list item and table cell: the structure tree of a tagged PDF (Word, LibreOffice) says which text belongs together, otherwise lines are grouped by position; other formats as tags (`<g1>bold</g1>`); list labels (`1.`, `•`) and the page numbers of a table of contents stay as they are; text with no letter, rotated text and scans (no text) left out | `manual.fr.pdf`, an incremental update of the source: each text taken out of its page and its translation drawn in its place, with the document's fonts (found among the installed fonts and embedded as subsets, accents included), colours, alignment and underlines; a longer translation uses the free space below, then gets smaller (down to 60 %); pictures, drawings, links and tags kept; the language set. With `"images": true`, the words of a picture are erased with the colour around them and their translation drawn over it, in every place the picture is used |
 | **SubRip** `.srt` (`srt`), **WebVTT** `.vtt` (`vtt`) | one text per cue, cues less than 2 s apart kept together as a scene; tags, `{\an8}` codes, NOTE/STYLE blocks | texts replaced in place, numbers and timings untouched; `movie.en.srt` → `movie.fr.srt` |
 
 ### Engine and game dialects
@@ -351,6 +360,11 @@ texts written for tradforge.
   attribute would overlap.
 - Word: paragraphs with tracked changes and the texts of text boxes are not translated yet.
 - Excel: sheet names and comments are not translated (formulas refer to the names).
+- PDF: text that is part of a picture is translated only with `"images": true`, in 8-bit pictures (not JPEG photos
+  yet), and only when its translation fits inside the picture (down to 45 % of its size); a scanned page is not translated, and nothing moves on the page: a translation that needs more room than its block and the free space below it gets smaller. The
+  fonts of the document must be installed (else a common font such as Arial replaces them); characters are drawn
+  one by one, without the shaping Arabic or Indic scripts need. Links keep their original clickable area, and
+  encrypted files are refused.
 - OpenDocument: the paragraphs of notes and frames, and paragraphs with tracked changes, are not translated yet.
 - ICU messages (`{count, plural, one {...} other {...}}`, in `.arb` and XLIFF files) are sent as they are: check
   their keywords came back untouched.

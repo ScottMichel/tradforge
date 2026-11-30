@@ -1,9 +1,12 @@
 import { parseArgs } from "node:util";
 import { ProviderUnavailableError } from "../core/provider.js";
 import { ReadError } from "../core/reader.js";
+import { PdfWriteError } from "../formats/documents/pdf/writer.js";
 import { OutputError } from "../formats/project/project.js";
+import { RecognizerUnavailableError } from "../recognizers/tesseract.js";
 import { CsvError } from "../storage/csv.js";
 import { MemoryFileError } from "../storage/memory-store.js";
+import { PicturesFileError } from "../storage/pictures.js";
 import { VERSION } from "../version.js";
 import { type CliOptions, type Command, EXIT, GLOBAL_OPTIONS, OPTION_HELP, OPTIONS, UsageError } from "./command.js";
 import { buildCommand } from "./commands/build.js";
@@ -45,8 +48,11 @@ const EXPECTED_ERRORS = [
   CsvError,
   MemoryFileError,
   OutputError,
+  PdfWriteError,
+  PicturesFileError,
   ProviderUnavailableError,
   ReadError,
+  RecognizerUnavailableError,
 ];
 
 /** Runs one command line and returns the exit code. Never calls process.exit: tests run it directly. */

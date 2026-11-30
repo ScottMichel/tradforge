@@ -1,4 +1,5 @@
 import type { SourceFormat } from "../core/config.js";
+import type { PictureFile } from "../core/pictures.js";
 import type { BinaryReader, Reader } from "../core/reader.js";
 import type { PlaceholderSyntax } from "../core/validation/placeholders.js";
 import type { BinaryWriter, Writer } from "../core/writer.js";
@@ -23,4 +24,6 @@ export interface FormatDescriptor {
    * undefined when the file is not of this format (another format may then take it).
    */
   readonly detect: (context: DetectionContext) => DetectionResult | Promise<DetectionResult>;
+  /** The pictures of a file whose text can be read and translated ("images": true). */
+  readonly pictures?: (file: string, bytes: Uint8Array) => readonly PictureFile[];
 }

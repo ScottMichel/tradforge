@@ -1,4 +1,5 @@
 import type { SourceFormat } from "./config.js";
+import type { PictureTexts } from "./pictures.js";
 import type { Occurrence } from "./types.js";
 
 /** What a reader receives: the content is already loaded, so reading stays pure. */
@@ -19,6 +20,8 @@ export interface Reader {
 /** What a binary reader receives: the bytes of the file (an office document is a ZIP archive). */
 export interface BinaryReaderInput extends Omit<ReaderInput, "content"> {
   readonly bytes: Uint8Array;
+  /** The text found in pictures, when the source asks for it ("images": true). */
+  readonly pictures?: PictureTexts;
 }
 
 /** Port: extracts the texts of a binary file. The pipeline reads its bytes instead of decoding them as text. */

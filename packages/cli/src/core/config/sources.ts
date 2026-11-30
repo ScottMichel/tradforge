@@ -22,6 +22,7 @@ export const SOURCE_FORMATS = [
   "markdown",
   "odt",
   "paradox-yml",
+  "pdf",
   "po",
   "pptx",
   "properties",
@@ -85,6 +86,8 @@ export interface SourceConfig {
   readonly encoding: InputEncoding;
   /** Where and how to write the translated files. */
   readonly output: OutputConfig;
+  /** Read the text drawn inside pictures (OCR) and translate it too. PDF only for now. */
+  readonly images: boolean;
 }
 
 const DEFAULT_PRIORITY = 0;
@@ -107,6 +110,7 @@ function parseSource(value: unknown, path: string, report: Report): SourceConfig
       group: "auto",
       encoding: "auto",
       output: DEFAULT_OUTPUT,
+      images: false,
     };
   }
   // Parsed in field order, so that problems are reported in that order too.
@@ -117,7 +121,8 @@ function parseSource(value: unknown, path: string, report: Report): SourceConfig
   const group = parseGroupRule(value.group, `${path}.group`, report);
   const encoding = parseChoice(INPUT_ENCODINGS, value.encoding, `${path}.encoding`, report, "auto");
   const output = parseOutput(value.output, `${path}.output`, report);
-  return { format, include, priority, ...(context !== undefined ? { context } : {}), group, encoding, output };
+  const images = parseBoolean(value.images, `${path}.images`, report, false);
+  return { format, include, priority, ...(context !== undefined ? { context } : {}), group, encoding, output, images };
 }
 
 function parseGroupRule(value: unknown, path: string, report: Report): GroupRule {
