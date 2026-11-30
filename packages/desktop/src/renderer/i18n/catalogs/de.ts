@@ -133,6 +133,27 @@ export const de: Messages = {
   shownOf: (shown, total) =>
     `${number(shown)} von ${number(total)} Texten angezeigt: Verfeinere die Suche, um die anderen zu finden.`,
 
+  // History
+  stepHistory: "Verlauf",
+  historyTitle: "Bereits übersetzt",
+  historyIntro:
+    "Alles, was auf diesem Computer übersetzt wurde, mit der Anwendung oder der Befehlszeile: Ein Projekt erscheint hier, sobald seine übersetzten Dateien geschrieben sind.",
+  historyEmpty: "Noch nichts übersetzt: Schreib die übersetzten Dateien eines Projekts, dann erscheint es hier.",
+  historyCategories: {
+    games: "Spiele",
+    apps: "Anwendungen",
+    documents: "Dokumente",
+    subtitles: "Untertitel",
+  },
+  historyCounts: (files, translated, total, complete) =>
+    `${forms(files, "Datei", "Dateien")} · ` +
+    (complete
+      ? `${forms(total, "Text", "Texte")}, alles übersetzt`
+      : `${number(translated)} von ${forms(total, "Text übersetzt", "Texte übersetzt")}`),
+  historyWhen: (day) => `zuletzt geschrieben am ${day}`,
+  historyFiles: "Dateien",
+  historyOpen: "Projekt öffnen",
+
   technicalDetail: (detail) => `Technische Einzelheiten: ${detail}`,
   errors: {
     "not-found": (p) => `Unter ${p.path} ist nichts: Wurde es verschoben oder gelöscht?`,
@@ -150,6 +171,7 @@ export const de: Messages = {
     "output-refused": () => "Das Schreiben wurde verweigert, um deine Dateien zu schützen.",
     "engine-unavailable": () => "Der Übersetzungsdienst ist gerade nicht verfügbar.",
     "memory-unreadable": () => "Der Übersetzungsspeicher (.tradforge/memory.json) konnte nicht gelesen werden.",
+    "history-unreadable": () => "Der Übersetzungsverlauf konnte nicht gelesen werden.",
     unexpected: () => "Ein unerwarteter Fehler ist aufgetreten.",
   },
 };

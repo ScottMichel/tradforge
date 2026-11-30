@@ -3,7 +3,7 @@ import { STEPS, stepFromHash } from "../src/renderer/steps.js";
 
 describe("stepFromHash", () => {
   it("reads the step from the address", () => {
-    expect(STEPS).toEqual(["project", "settings", "translate", "review"]);
+    expect(STEPS).toEqual(["project", "settings", "translate", "review", "history"]);
     for (const step of STEPS) expect(stepFromHash(`#${step}`)).toBe(step);
   });
 

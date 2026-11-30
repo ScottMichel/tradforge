@@ -659,3 +659,95 @@ progress::-webkit-progress-value {
   background: var(--menu-panel);
   color: var(--menu-text);
 }
+
+/* History */
+.history-step {
+  margin-top: 12px;
+  border-top: 1px solid var(--menu-panel);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.history-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-project {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 24px;
+}
+
+.history-project + .history-project {
+  border-top: 1px solid var(--line-soft);
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.history-path,
+.history-counts {
+  margin: 0;
+}
+
+.history-path {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.status-dot.partial {
+  background: var(--warning);
+}
+
+.history-files summary,
+.tree summary {
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.history-files > summary {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.tree {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  list-style: none;
+}
+
+.tree-file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 2px 0;
+}
+
+#history-title + p {
+  margin: 6px 0 0;
+}

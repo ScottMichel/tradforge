@@ -7,6 +7,7 @@ import { pdfWriter } from "./writer.js";
 /** PDF documents: the text is taken out of the pages and the translation drawn in its place. */
 export const pdfFormat: FormatDescriptor = {
   id: "pdf",
+  category: "documents",
   reader: pdfReader,
   writer: pdfWriter,
   extensions: [".pdf"],

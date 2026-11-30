@@ -45,6 +45,14 @@ export { diffSources, similarity } from "./core/diff.js";
 export type { InputEncoding, TextEncoding } from "./core/encodings.js";
 export { INPUT_ENCODINGS, TEXT_ENCODINGS } from "./core/encodings.js";
 export { groupRule } from "./core/groups.js";
+export type {
+  FolderNode,
+  FormatCategory,
+  HistoryFile,
+  HistoryProject,
+  HistorySummary,
+} from "./core/history.js";
+export { byCategory, FORMAT_CATEGORIES, fileTree, recordBuild, summarize } from "./core/history.js";
 export { languageName } from "./core/languages.js";
 export type { ImportOutcome, MemoryLanguages, MemoryOptions, MemoryStats, RecordOutcome } from "./core/memory.js";
 export { TranslationMemory } from "./core/memory.js";
@@ -187,6 +195,7 @@ export { detectSources } from "./formats/project/detect.js";
 export type { DetectionContext, DetectionResult, Suggestion } from "./formats/project/detection.js";
 export { documentSuggestion, languageMarkers, markedSuggestion } from "./formats/project/detection.js";
 export { extractOccurrences, extractSegments } from "./formats/project/extract.js";
+export { recordBuildInHistory } from "./formats/project/history.js";
 export type { OutputLanguages, ProjectFile } from "./formats/project/project.js";
 export { listProjectFiles, OutputError, outputPath } from "./formats/project/project.js";
 export {
@@ -234,6 +243,7 @@ export { writeFileAtomic } from "./storage/atomic.js";
 export { CsvError } from "./storage/csv.js";
 export { decodeText, EncodingError, encodeText } from "./storage/encoding.js";
 export { folderFonts, systemFonts } from "./storage/fonts.js";
+export { HistoryFileError, historyFilePath, loadHistory, saveHistory } from "./storage/history.js";
 export { editJsonc } from "./storage/jsonc.js";
 export { loadMemory, MemoryFileError, memoryFilePath, saveMemory } from "./storage/memory-store.js";
 export type { ImportResult, ReviewStatus } from "./storage/review.js";

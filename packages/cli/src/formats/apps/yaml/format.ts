@@ -6,6 +6,7 @@ import { yamlWriter } from "./writer.js";
 /** YAML translation files (Rails, Symfony, i18next, Hugo). */
 export const yamlFormat: FormatDescriptor = {
   id: "yaml",
+  category: "apps",
   reader: yamlReader,
   writer: yamlWriter,
   extensions: [".yml", ".yaml"], // Paradox .yml files are recognised by their path first

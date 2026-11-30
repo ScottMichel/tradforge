@@ -3,6 +3,7 @@ import {
   ConfigFileError,
   CsvError,
   EncodingError,
+  HistoryFileError,
   MemoryFileError,
   OutputError,
   ProviderUnavailableError,
@@ -36,5 +37,6 @@ function codeOf(error: unknown): ErrorCode {
   if (error instanceof OutputError) return "output-refused";
   if (error instanceof ProviderUnavailableError) return "engine-unavailable";
   if (error instanceof MemoryFileError) return "memory-unreadable";
+  if (error instanceof HistoryFileError) return "history-unreadable";
   return "unexpected";
 }

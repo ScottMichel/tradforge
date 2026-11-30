@@ -24,6 +24,7 @@
         <a class="step" href="#settings" data-step="settings"><span class="step-number">2</span><span data-i18n="stepSettings">Settings</span></a>
         <a class="step" href="#translate" data-step="translate"><span class="step-number">3</span><span data-i18n="stepTranslate">Translation</span></a>
         <a class="step" href="#review" data-step="review"><span class="step-number">4</span><span data-i18n="stepReview">Review</span></a>
+        <a class="step history-step" href="#history" data-step="history"><span class="step-number"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></svg></span><span data-i18n="stepHistory">History</span></a>
         <div class="menu-footer">
           <p class="status" id="engine-status"><span class="status-dot" aria-hidden="true"></span><span></span></p>
           <label class="ui-language"><span data-i18n="interfaceLanguage">Interface language</span>
@@ -202,6 +203,16 @@
               <ul class="build-report"></ul>
             </div>
           </div>
+        </section>
+        <section data-step="history" aria-labelledby="history-title" hidden>
+          <header class="screen-header">
+            <div>
+              <h1 id="history-title" data-i18n="historyTitle">Already translated</h1>
+              <p class="muted" data-i18n="historyIntro">Everything translated on this computer, with this application or the command line: a project appears here once its translated files are written.</p>
+            </div>
+          </header>
+          <div class="error" id="history-error" role="alert" hidden></div>
+          <div class="history" id="history-list"></div>
         </section>
       </main>
     </div>

@@ -8,6 +8,7 @@ import { androidWriter } from "./writer.js";
 /** Android string resources (res/values/strings.xml). */
 export const androidFormat: FormatDescriptor = {
   id: "android",
+  category: "apps",
   reader: androidReader,
   writer: androidWriter,
   extensions: [], // .xml is too generic: Android resources are recognised by their path

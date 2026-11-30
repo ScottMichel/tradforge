@@ -131,6 +131,27 @@ export const fr: Messages = {
   shownOf: (shown, total) =>
     `${number(shown)} textes affichés sur ${number(total)} : affine la recherche pour trouver les autres.`,
 
+  // History
+  stepHistory: "Historique",
+  historyTitle: "Déjà traduit",
+  historyIntro:
+    "Tout ce qui a été traduit sur cet ordinateur, avec l'application ou en ligne de commande : un projet apparaît ici dès que ses fichiers traduits sont écrits.",
+  historyEmpty: "Rien de traduit pour l'instant : écris les fichiers traduits d'un projet, et il apparaîtra ici.",
+  historyCategories: {
+    games: "Jeux",
+    apps: "Applications",
+    documents: "Documents",
+    subtitles: "Sous-titres",
+  },
+  historyCounts: (files, translated, total, complete) =>
+    `${forms(files, "fichier", "fichiers")} · ` +
+    (complete
+      ? `${forms(total, "texte", "textes")}, tout est traduit`
+      : `${number(translated)} sur ${forms(total, "texte traduit", "textes traduits")}`),
+  historyWhen: (day) => `écrit le ${day}`,
+  historyFiles: "Fichiers",
+  historyOpen: "Ouvrir le projet",
+
   technicalDetail: (detail) => `Détail technique : ${detail}`,
   errors: {
     "not-found": (p) => `Rien à l'emplacement ${p.path} : a-t-il été déplacé ou supprimé ?`,
@@ -148,6 +169,7 @@ export const fr: Messages = {
     "output-refused": () => "L'écriture a été refusée, pour protéger tes fichiers.",
     "engine-unavailable": () => "Le moteur de traduction ne peut pas être utilisé pour le moment.",
     "memory-unreadable": () => "La mémoire de traduction (.tradforge/memory.json) n'a pas pu être lue.",
+    "history-unreadable": () => "L'historique des traductions n'a pas pu être lu.",
     unexpected: () => "Une erreur inattendue s'est produite.",
   },
 };

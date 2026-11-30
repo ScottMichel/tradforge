@@ -1,7 +1,7 @@
 import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { compareCodeUnits } from "../../core/compare.js";
-import type { TradforgeConfig } from "../../core/config.js";
+import type { SourceFormat, TradforgeConfig } from "../../core/config.js";
 import type { TranslationMemory } from "../../core/memory.js";
 import { isBinary } from "../../core/reader.js";
 import type { FontSource, WriterOutput } from "../../core/writer.js";
@@ -22,6 +22,7 @@ export interface BuildOptions {
 
 export interface BuiltFile {
   readonly source: string;
+  readonly format: SourceFormat;
   readonly output: string;
   readonly translated: number;
   readonly untranslated: number;
@@ -36,6 +37,7 @@ const MIN_SIZE_RATIO = 0.5;
 
 interface PlannedFile {
   readonly file: string;
+  readonly format: SourceFormat;
   readonly output: string;
   readonly result: Pick<WriterOutput, "translated" | "untranslated">;
   /** The translated file, encoded as configured. */
@@ -88,6 +90,7 @@ export async function buildProject(
     }
     plans.push({
       file,
+      format: source.format,
       output,
       result,
       bytes,
@@ -105,7 +108,7 @@ export async function buildProject(
   if (options.force !== true) checkSizes(plans);
 
   const report: BuiltFile[] = [];
-  for (const { file, output, result, bytes, existing } of plans) {
+  for (const { file, format, output, result, bytes, existing } of plans) {
     const written = existing === undefined || !Buffer.from(existing).equals(bytes); // identical files stay untouched
     if (written) {
       const target = path.join(root, output);
@@ -114,6 +117,7 @@ export async function buildProject(
     }
     report.push({
       source: file,
+      format,
       output,
       translated: result.translated,
       untranslated: result.untranslated,

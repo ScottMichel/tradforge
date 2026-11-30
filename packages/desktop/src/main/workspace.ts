@@ -9,7 +9,10 @@ import {
   detectSources,
   editJsonc,
   extractSegments,
+  type FolderNode,
+  fileTree,
   formatOf,
+  loadHistory,
   loadMemory,
   openProject,
   type Project,
@@ -17,10 +20,12 @@ import {
   type ProviderConfig,
   parseConfig,
   parseProviderConfig,
+  recordBuildInHistory,
   renderConfig,
   saveMemory,
   selectSegments,
   stripJsonComments,
+  summarize,
   translateSegments,
   writeFileAtomic,
 } from "tradforge";
@@ -29,6 +34,8 @@ import type {
   EngineStatus,
   EngineType,
   EntryView,
+  HistoryFolderView,
+  HistoryProjectView,
   ProgressView,
   ProjectView,
   SettingsView,
@@ -49,6 +56,8 @@ export interface WorkspaceDependencies {
   /** Injected in tests, so that they never need the network. */
   readonly fetch?: typeof globalThis.fetch;
   readonly createProvider?: (config: ProviderConfig) => Provider;
+  /** The history of translations shared with the command line. Unset: builds are not recorded (tests). */
+  readonly historyFile?: string;
 }
 
 export interface TranslateOptions {
@@ -195,6 +204,13 @@ export function createWorkspace(dependencies: WorkspaceDependencies = {}) {
       const { config, workDir } = await openProject(root);
       const memory = await loadMemory(workDir, config);
       const built = await buildProject(root, config, memory, { force });
+      const { historyFile } = dependencies;
+      if (historyFile !== undefined && built.length > 0) {
+        // the history is a convenience: failing to update it never fails the build
+        await recordBuildInHistory(historyFile, root, config, built).catch((error: unknown) => {
+          console.warn("tradforge: the history was not updated:", error);
+        });
+      }
       return built.map(({ output, translated, untranslated, written }) => ({
         output,
         translated,
@@ -202,10 +218,45 @@ export function createWorkspace(dependencies: WorkspaceDependencies = {}) {
         written,
       }));
     },
+
+    /** What was already translated on this computer, by this application or the command line. */
+    async history(): Promise<HistoryProjectView[]> {
+      const { historyFile } = dependencies;
+      if (historyFile === undefined) return [];
+      return (await loadHistory(historyFile)).map((project) => {
+        const summary = summarize(project);
+        return {
+          root: project.root,
+          sourceLanguage: project.sourceLanguage,
+          targetLanguage: project.targetLanguage,
+          category: project.category,
+          lastBuilt: project.lastBuilt,
+          files: summary.files,
+          translated: summary.translated,
+          total: summary.total,
+          complete: summary.complete,
+          tree: folderView(fileTree(project.files)),
+        };
+      });
+    },
   };
 }
 
 export type Workspace = ReturnType<typeof createWorkspace>;
+
+/** A folder of the history as the page receives it: only the counts of each file. */
+function folderView(folder: FolderNode): HistoryFolderView {
+  return {
+    name: folder.name,
+    folders: folder.folders.map(folderView),
+    files: folder.files.map(({ source, output, translated, untranslated }) => ({
+      source,
+      output,
+      translated,
+      untranslated,
+    })),
+  };
+}
 
 type Memory = Awaited<ReturnType<typeof loadMemory>>;
 type Segments = Awaited<ReturnType<typeof extractSegments>>;

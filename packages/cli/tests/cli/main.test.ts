@@ -55,7 +55,7 @@ describe("the command line", () => {
     expect(await cli("--version")).toMatchObject({ code: EXIT.ok, out: VERSION });
     const help = await cli("--help");
     expect(help.code).toBe(EXIT.ok);
-    for (const command of ["init", "status", "extract", "diff", "translate", "build", "import", "export"]) {
+    for (const command of ["init", "status", "extract", "diff", "translate", "build", "import", "export", "history"]) {
       expect(help.out).toContain(command);
     }
     expect((await cli("")).out).toContain("Usage: tradforge <command>");
@@ -138,6 +138,28 @@ describe("the command line", () => {
     expect((await cli("import reviewed.csv")).out).toContain("1 updated");
     await cli("build");
     expect(JSON.parse(await read("locales/fr/ui.json")).menu.play).toBe("Jouer");
+  });
+
+  it("records each build in the history, and shows it by kind of project, with the files on demand", async () => {
+    await createProject();
+    const historyFile = path.join(root, "home", "history.json");
+    expect((await cli("history", { historyFile })).out).toContain("Nothing translated yet");
+    await cli("translate --limit 3");
+    expect((await cli("build", { historyFile })).code).toBe(EXIT.ok);
+
+    const history = await cli("history", { historyFile });
+    expect(history.out).toMatch(
+      /^Applications\n {2}tradforge-\w+ \(en → fr\): 1 file, 3\/4 texts translated, last written \d{4}-\d\d-\d\d\n/,
+    );
+    expect(history.out).toContain(`    ${root}`);
+    expect(history.out).not.toContain("ui.json");
+
+    await cli("translate");
+    await cli("build", { historyFile });
+    const files = await cli("history --files", { historyFile });
+    expect(files.out).toContain("1 file, 4 texts, all translated");
+    expect(files.out).toContain("      locales/en/\n        ui.json → locales/fr/ui.json  4/4");
+    expect(JSON.parse((await cli("history --json", { historyFile })).out)).toHaveLength(1);
   });
 
   it("lists new, removed and changed texts", async () => {

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { historyFilePath } from "../storage/history.js";
 import { runCli } from "./main.js";
 
 // First Ctrl+C: stop cleanly, the current batch is saved. Second Ctrl+C: quit at once.
@@ -14,4 +15,5 @@ process.exitCode = await runCli(process.argv.slice(2), {
   out: (line) => process.stdout.write(`${line}\n`),
   err: (line) => process.stderr.write(`${line}\n`),
   signal: controller.signal,
+  historyFile: historyFilePath(),
 });

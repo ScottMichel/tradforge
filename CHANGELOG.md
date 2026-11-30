@@ -19,6 +19,10 @@ All notable changes to tradforge are documented in this file. The format follows
   the picture, wherever it is used. Text recognition is tesseract.js, an optional dependency installed only by those
   who need it; each picture is read once and kept in `pictures.json` of the work directory. A second reading, without
   the words already found and the lines of the drawing, finds the small labels of diagrams.
+- History of translations: each build records its project (folder, languages, files and how much of each is
+  translated) in a history shared by the command line and the desktop application. `tradforge history` lists it by
+  kind of project (games, applications, documents, subtitles), `--files` adds the files of each project as a tree;
+  the desktop application shows it in a new **History** screen, where a project can be opened again.
 - `examples/manual`: a short workshop manual in PDF, written for the example, with its French translation.
 - The build looks for fonts among the fonts installed on the computer (Windows, macOS, Linux), for the formats that
   draw their text.

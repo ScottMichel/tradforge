@@ -18,6 +18,7 @@ export const OPTIONS = {
   sample: { type: "string" },
   all: { type: "boolean" },
   judge: { type: "string" },
+  files: { type: "boolean" },
 } as const;
 
 export type OptionName = keyof typeof OPTIONS;
@@ -42,6 +43,7 @@ export const OPTION_HELP: Readonly<Record<OptionName, string>> = {
   sample: "--sample <n>         Number of texts to compare them on (default: 30)",
   all: "--all                Every machine translation, not only the suspicious ones",
   judge: "--judge <type[:model]> Language model that judges the back-translations (default: the project engine)",
+  files: "--files              Also show the files of each project, as a tree",
 };
 
 export interface CliOptions {
@@ -61,6 +63,7 @@ export interface CliOptions {
   readonly sample?: string | undefined;
   readonly all?: boolean | undefined;
   readonly judge?: string | undefined;
+  readonly files?: boolean | undefined;
 }
 
 export interface CommandContext {

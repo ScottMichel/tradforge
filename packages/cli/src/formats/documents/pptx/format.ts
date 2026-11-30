@@ -6,6 +6,7 @@ import { pptxWriter } from "./writer.js";
 /** PowerPoint presentations (.pptx). */
 export const pptxFormat: FormatDescriptor = {
   id: "pptx",
+  category: "documents",
   reader: pptxReader,
   writer: pptxWriter,
   extensions: [".pptx"],

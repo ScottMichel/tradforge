@@ -6,6 +6,7 @@ import { srtWriter } from "./writer.js";
 /** SubRip subtitles (.srt). */
 export const srtFormat: FormatDescriptor = {
   id: "srt",
+  category: "subtitles",
   reader: srtReader,
   writer: srtWriter,
   extensions: [".srt"],

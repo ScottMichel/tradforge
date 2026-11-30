@@ -106,7 +106,9 @@ The same work without a command line, in four screens: **Project** (open a folde
 shown), **Translation** (live progress, stop at any time) and **Review** (correct and approve translations, then write
 the translated files). It works on the same `tradforge.config.json` and memory as the command line: you can switch
 from one to the other on the same project. Its interface speaks English, French, Spanish, German, Portuguese and
-Italian (chosen in the menu), and so do its error messages.
+Italian (chosen in the menu), and so do its error messages. Its **History** screen lists everything already
+translated on the computer, by kind of project (games, applications, documents, subtitles): one line per project
+folder, with its files as a tree to unfold.
 
 It is not published yet. To run it from the sources (after step 2 above):
 
@@ -133,9 +135,15 @@ from environment variables, as with the command line: set them before starting t
 | `build [--force]` | Write the translated files |
 | `export [<file.csv>]` | Write a CSV to review or complete the translations |
 | `import <file.csv> [--keep]` | Import reviewed or manual translations |
+| `history [--files] [--json]` | What was already translated on this computer, by kind of project; `--files` shows the files of each project as a tree |
 
 Every command accepts `--config <file>` and `--help`. Exit codes: `0` success, `1` error, `2` wrong command line,
 `130` interrupted.
+
+Each `build` records its project in a history shared by the command line and the desktop application: one entry per
+project folder and target language, with the files written and how much of each is translated. It is kept in
+`%APPDATA%\tradforge\history.json` (Windows), `~/Library/Application Support/tradforge/` (macOS) or
+`~/.local/share/tradforge/` (Linux), or in the folder named by `TRADFORGE_HOME`.
 
 ## Configuration
 

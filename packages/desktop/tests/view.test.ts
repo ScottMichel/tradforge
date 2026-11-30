@@ -4,12 +4,14 @@ import {
   countByState,
   engineLabel,
   filterEntries,
+  folderName,
   formatLabel,
+  historyGroups,
   installedModel,
   outputFor,
   samePath,
 } from "../src/renderer/view.js";
-import type { EntryView } from "../src/shared/bridge.js";
+import type { EntryView, HistoryProjectView } from "../src/shared/bridge.js";
 
 describe("formatLabel", () => {
   it("names the formats as their users know them, in the language of the interface when it has words", () => {
@@ -70,5 +72,33 @@ describe("filterEntries", () => {
     expect(filterEntries(entries, "all", "DOOR").length).toBe(2);
     expect(filterEntries(entries, "all", "ferme").map((entry) => entry.source)).toEqual(["Close the door"]);
     expect(filterEntries(entries, "machine", "ferme")).toEqual([]);
+  });
+});
+
+describe("history", () => {
+  const project = (root: string, category: HistoryProjectView["category"]): HistoryProjectView => ({
+    root,
+    sourceLanguage: "en",
+    targetLanguage: "fr",
+    category,
+    lastBuilt: "2026-11-30T08:00:00.000Z",
+    files: 1,
+    translated: 1,
+    total: 1,
+    complete: true,
+    tree: { name: "", folders: [], files: [] },
+  });
+
+  it("names a project by its folder, whatever the slashes", () => {
+    expect(folderName("C:\\Mods\\ALife\\")).toBe("ALife");
+    expect(folderName("/home/me/game")).toBe("game");
+  });
+
+  it("groups the projects by kind, games first, leaving out empty kinds", () => {
+    const groups = historyGroups([project("/d", "documents"), project("/g", "games"), project("/d2", "documents")]);
+    expect(groups.map(([category, projects]) => [category, projects.map((item) => item.root)])).toEqual([
+      ["games", ["/g"]],
+      ["documents", ["/d", "/d2"]],
+    ]);
   });
 });

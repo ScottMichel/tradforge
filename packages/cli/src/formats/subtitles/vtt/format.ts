@@ -6,6 +6,7 @@ import { vttWriter } from "./writer.js";
 /** WebVTT subtitles (.vtt). */
 export const vttFormat: FormatDescriptor = {
   id: "vtt",
+  category: "subtitles",
   reader: vttReader,
   writer: vttWriter,
   extensions: [".vtt"],

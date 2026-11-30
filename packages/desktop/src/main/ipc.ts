@@ -64,6 +64,7 @@ export function registerBridge(workspace: Workspace): void {
     idle();
     return workspace.build(text(root), flag(force));
   });
+  handle("history", () => workspace.history());
 }
 
 /** The extensions of every format, for the file dialog ("json", "docx"...). */

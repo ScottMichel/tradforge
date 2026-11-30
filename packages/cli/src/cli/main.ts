@@ -5,6 +5,7 @@ import { PdfWriteError } from "../formats/documents/pdf/writer.js";
 import { OutputError } from "../formats/project/project.js";
 import { RecognizerUnavailableError } from "../recognizers/tesseract.js";
 import { CsvError } from "../storage/csv.js";
+import { HistoryFileError } from "../storage/history.js";
 import { MemoryFileError } from "../storage/memory-store.js";
 import { PicturesFileError } from "../storage/pictures.js";
 import { VERSION } from "../version.js";
@@ -14,6 +15,7 @@ import { compareCommand } from "./commands/compare.js";
 import { diffCommand } from "./commands/diff.js";
 import { exportCommand } from "./commands/export.js";
 import { extractCommand } from "./commands/extract.js";
+import { historyCommand } from "./commands/history.js";
 import { importCommand } from "./commands/import.js";
 import { initCommand } from "./commands/init.js";
 import { statusCommand } from "./commands/status.js";
@@ -36,6 +38,7 @@ const COMMANDS: readonly Command[] = [
   buildCommand,
   exportCommand,
   importCommand,
+  historyCommand,
 ];
 
 /** A Map, not an object: "constructor" or "__proto__" must not be found as commands. */
@@ -46,6 +49,7 @@ const EXPECTED_ERRORS = [
   CliError,
   ConfigFileError,
   CsvError,
+  HistoryFileError,
   MemoryFileError,
   OutputError,
   PdfWriteError,

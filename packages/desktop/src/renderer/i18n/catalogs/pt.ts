@@ -131,6 +131,27 @@ export const pt: Messages = {
   shownOf: (shown, total) =>
     `${number(shown)} textos exibidos de ${number(total)}: refine a pesquisa para encontrar os outros.`,
 
+  // History
+  stepHistory: "Histórico",
+  historyTitle: "Já traduzido",
+  historyIntro:
+    "Tudo o que foi traduzido neste computador, com o aplicativo ou a linha de comando: um projeto aparece aqui assim que seus arquivos traduzidos são gravados.",
+  historyEmpty: "Nada traduzido ainda: grave os arquivos traduzidos de um projeto e ele aparecerá aqui.",
+  historyCategories: {
+    games: "Jogos",
+    apps: "Aplicativos",
+    documents: "Documentos",
+    subtitles: "Legendas",
+  },
+  historyCounts: (files, translated, total, complete) =>
+    `${forms(files, "arquivo", "arquivos")} · ` +
+    (complete
+      ? `${forms(total, "texto", "textos")}, tudo traduzido`
+      : `${number(translated)} de ${forms(total, "texto traduzido", "textos traduzidos")}`),
+  historyWhen: (day) => `gravado em ${day}`,
+  historyFiles: "Arquivos",
+  historyOpen: "Abrir o projeto",
+
   technicalDetail: (detail) => `Detalhe técnico: ${detail}`,
   errors: {
     "not-found": (p) => `Não há nada em ${p.path}: foi movido ou excluído?`,
@@ -148,6 +169,7 @@ export const pt: Messages = {
     "output-refused": () => "A gravação foi recusada para proteger os seus arquivos.",
     "engine-unavailable": () => "O mecanismo de tradução não pode ser usado agora.",
     "memory-unreadable": () => "Não foi possível ler a memória de tradução (.tradforge/memory.json).",
+    "history-unreadable": () => "Não foi possível ler o histórico de traduções.",
     unexpected: () => "Ocorreu um erro inesperado.",
   },
 };

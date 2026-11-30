@@ -319,6 +319,39 @@ describe("translate, review and build", () => {
     expect(written).toEqual({ menu: { play: "FR Play the game", quit: "FR Quit the game" }, broken: "Dis {name}" });
   });
 
+  it("records each build in the history shared with the command line, with its files as a tree", async () => {
+    const historyFile = join(root, "home", "history.json");
+    const workspace = createWorkspace({ createProvider: mock, historyFile });
+    await workspace.createProject(root, "en", "fr", [0]);
+    expect(await workspace.history()).toEqual([]);
+    await workspace.translate(root, { retryFailed: false });
+    await workspace.build(root, false);
+
+    const [project, ...others] = await workspace.history();
+    expect(others).toEqual([]);
+    expect(project).toMatchObject({
+      root,
+      sourceLanguage: "en",
+      targetLanguage: "fr",
+      category: "apps",
+      files: 1,
+      translated: 2,
+      total: 3,
+      complete: false,
+    });
+    expect(project?.tree).toEqual({
+      name: "",
+      files: [],
+      folders: [
+        {
+          name: "locales/en",
+          folders: [],
+          files: [{ source: "locales/en/app.json", output: "locales/fr/app.json", translated: 2, untranslated: 1 }],
+        },
+      ],
+    });
+  });
+
   it("refuses to review a text that is not in the project, or an empty translation", async () => {
     const workspace = await created();
     await expect(workspace.review(root, "Not here", "Pas ici")).rejects.toThrow(/not in the project/);

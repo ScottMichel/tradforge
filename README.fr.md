@@ -114,7 +114,9 @@ détectées mais jamais affichées), **Traduction** (progression en direct, arr�
 (corriger et valider les traductions, puis écrire les fichiers traduits). Elle travaille sur le même
 `tradforge.config.json` et la même mémoire que la ligne de commande : vous pouvez passer de l'une à l'autre sur un même
 projet. Son interface parle français, anglais, espagnol, allemand, portugais et italien (au choix dans le menu), et
-ses messages d'erreur aussi.
+ses messages d'erreur aussi. Son écran **Historique** liste tout ce qui a déjà été traduit sur l'ordinateur, par
+type de projet (jeux, applications, documents, sous-titres) : une ligne par dossier de projet, et ses fichiers en
+arborescence à déplier.
 
 Elle n'est pas encore publiée. Pour la lancer depuis les sources (après l'étape 2 ci-dessus) :
 
@@ -142,9 +144,15 @@ définissez-les avant de lancer l'application.
 | `build [--force]` | Écrit les fichiers traduits |
 | `export [<fichier.csv>]` | Écrit un CSV pour relire ou compléter les traductions |
 | `import <fichier.csv> [--keep]` | Importe des traductions relues ou manuelles |
+| `history [--files] [--json]` | Ce qui a déjà été traduit sur cet ordinateur, par type de projet ; `--files` montre les fichiers de chaque projet en arborescence |
 
 Toutes les commandes acceptent `--config <fichier>` et `--help`. Codes de sortie : `0` succès, `1` erreur, `2` ligne de
 commande incorrecte, `130` interruption.
+
+Chaque `build` inscrit son projet dans un historique commun à la ligne de commande et à l'application de bureau : une
+entrée par dossier de projet et langue cible, avec les fichiers écrits et la part traduite de chacun. Il est rangé dans
+`%APPDATA%\tradforge\history.json` (Windows), `~/Library/Application Support/tradforge/` (macOS) ou
+`~/.local/share/tradforge/` (Linux), ou dans le dossier indiqué par `TRADFORGE_HOME`.
 
 ## Configuration
 

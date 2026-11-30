@@ -1,4 +1,11 @@
-import type { EngineType, EntryState, EntryView } from "../shared/bridge.js";
+import {
+  type EngineType,
+  type EntryState,
+  type EntryView,
+  HISTORY_CATEGORIES,
+  type HistoryCategory,
+  type HistoryProjectView,
+} from "../shared/bridge.js";
 
 /**
  * How the page shows the data of the library: pure functions, without the page (tested in Node.js). The words that
@@ -77,6 +84,19 @@ export function samePath(a: string, b: string): boolean {
     return /^[A-Za-z]:\//.test(slashes) ? slashes.toLowerCase() : slashes;
   };
   return normal(a) === normal(b);
+}
+
+/** The last folder of a path, whatever its slashes: what a project is called in the history. */
+export function folderName(root: string): string {
+  return root.split(/[\\/]/).filter(Boolean).pop() ?? root;
+}
+
+/** The projects of the history by kind, in a fixed order, without the empty kinds; newest first in each. */
+export function historyGroups(projects: readonly HistoryProjectView[]): [HistoryCategory, HistoryProjectView[]][] {
+  return HISTORY_CATEGORIES.flatMap((category): [HistoryCategory, HistoryProjectView[]][] => {
+    const found = projects.filter((project) => project.category === category);
+    return found.length > 0 ? [[category, found]] : [];
+  });
 }
 
 /** Ollama lists "mistral-small:latest" for a model configured as "mistral-small". */

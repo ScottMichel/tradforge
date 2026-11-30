@@ -6,6 +6,7 @@ import { docxWriter } from "./writer.js";
 /** Word documents (.docx). */
 export const docxFormat: FormatDescriptor = {
   id: "docx",
+  category: "documents",
   reader: docxReader,
   writer: docxWriter,
   extensions: [".docx"],

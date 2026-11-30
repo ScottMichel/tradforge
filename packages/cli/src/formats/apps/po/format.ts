@@ -8,6 +8,7 @@ import { poWriter } from "./writer.js";
 /** gettext catalogs and templates (.po, .pot). */
 export const poFormat: FormatDescriptor = {
   id: "po",
+  category: "apps",
   reader: poReader,
   writer: poWriter,
   extensions: [".po", ".pot"],

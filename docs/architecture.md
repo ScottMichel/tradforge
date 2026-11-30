@@ -53,6 +53,7 @@ engine means writing an adapter; the core does not change. See [ADR 0001](adr/00
 | `suspicion.ts`, `verify.ts` | Translations that deserve a second look, translated back and judged by a language model |
 | `sample.ts`, `benchmark.ts` | A sample of the project, translated by several engines to compare them |
 | `diff.ts` | `diffSources`: new, removed and slightly changed texts (Levenshtein similarity) |
+| `history.ts` | `recordBuild`: the history of what was translated, one entry per project folder and target language, sorted by kind of project; `fileTree` for showing its files |
 | `languages.ts`, `encodings.ts` | `languageName`: "fr" → "French"; the text encodings a project may use |
 | `reader.ts`, `writer.ts`, `provider.ts` | The ports |
 
@@ -99,7 +100,7 @@ an adapter like the command line: it drives the library, and adds no translation
 | Main process — opens the window, checks every request of the page (`ipc.ts`) | Node.js | `src/main` |
 | Workspace — the steps of the command line (init, translate, review, build) as functions returning plain data | Node.js | `src/main/workspace.ts` |
 | Preload script — exposes the bridge to the page as `window.tradforge` | the window, before the page | `src/preload` |
-| Page — the four screens (project, settings, translation, review) | the window, like a web page | `src/renderer` |
+| Page — the four screens (project, settings, translation, review), and the history | the window, like a web page | `src/renderer` |
 | Interface languages — one catalog per language, English being the reference | the window | `src/renderer/i18n` |
 | Bridge — the requests the page may make, and the error codes | both sides (types only) | `src/shared/bridge.ts` |
 

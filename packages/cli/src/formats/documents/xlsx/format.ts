@@ -6,6 +6,7 @@ import { xlsxWriter } from "./writer.js";
 /** Excel workbooks (.xlsx). */
 export const xlsxFormat: FormatDescriptor = {
   id: "xlsx",
+  category: "documents",
   reader: xlsxReader,
   writer: xlsxWriter,
   extensions: [".xlsx"],

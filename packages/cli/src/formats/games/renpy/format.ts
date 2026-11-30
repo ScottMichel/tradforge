@@ -5,6 +5,7 @@ import { renpyWriter } from "./writer.js";
 /** Ren'Py scripts (.rpy). */
 export const renpyFormat: FormatDescriptor = {
   id: "renpy",
+  category: "games",
   reader: renpyReader,
   writer: renpyWriter,
   extensions: [".rpy"],

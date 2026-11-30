@@ -14,6 +14,11 @@ export interface CliIo {
   readonly err: (line: string) => void;
   /** Aborted on Ctrl+C. */
   readonly signal?: AbortSignal;
+  /**
+   * The history of translations, where each build is recorded (storage/history.ts). Unset: builds are not
+   * recorded, and "history" reads the file of the user.
+   */
+  readonly historyFile?: string;
   /** Replaces the provider of the configuration (tests). */
   readonly createProvider?: (config: ProviderConfig) => Provider;
 }

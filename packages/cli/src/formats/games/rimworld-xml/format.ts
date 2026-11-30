@@ -8,6 +8,7 @@ import { rimworldWriter } from "./writer.js";
 /** RimWorld language data (.xml, <LanguageData> root). */
 export const rimworldFormat: FormatDescriptor = {
   id: "rimworld-xml",
+  category: "games",
   reader: rimworldReader,
   writer: rimworldWriter,
   extensions: [], // .xml is too generic: RimWorld files are recognised by their path (Languages/English/Keyed/)

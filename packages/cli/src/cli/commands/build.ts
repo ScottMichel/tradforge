@@ -1,4 +1,5 @@
 import { buildProject } from "../../formats/project/build.js";
+import { recordBuildInHistory } from "../../formats/project/history.js";
 import { loadMemory } from "../../storage/memory-store.js";
 import { type Command, EXIT } from "../command.js";
 import { formatCount, plural } from "../format.js";
@@ -28,6 +29,18 @@ export const buildCommand: Command = {
     }
     const written = report.filter((file) => file.written).length;
     out(`${plural(written, "file")} written, ${formatCount(report.length - written)} unchanged.`);
+
+    // the history is a convenience: failing to update it never fails the build
+    const { historyFile } = context.io;
+    if (historyFile !== undefined) {
+      try {
+        await recordBuildInHistory(historyFile, root, config, report);
+      } catch (error) {
+        context.io.err(
+          `warning: the history was not updated: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
     return EXIT.ok;
   },
 };

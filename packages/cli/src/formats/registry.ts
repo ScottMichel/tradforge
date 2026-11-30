@@ -1,5 +1,6 @@
 import path from "node:path";
 import { SOURCE_FORMATS, type SourceFormat, type TradforgeConfig } from "../core/config.js";
+import type { FormatCategory } from "../core/history.js";
 import type { BinaryReader, Reader } from "../core/reader.js";
 import type { PlaceholderSyntax } from "../core/validation/placeholders.js";
 import type { BinaryWriter, Writer } from "../core/writer.js";
@@ -59,6 +60,11 @@ export const FORMATS = {
 
 export function formatFor(format: SourceFormat): FormatDescriptor {
   return FORMATS[format];
+}
+
+/** The kind of project a format belongs to: games, apps, documents or subtitles. */
+export function categoryOf(format: SourceFormat): FormatCategory {
+  return FORMATS[format].category;
 }
 
 /** The reader of a format, text or binary: callers tell them apart with isBinary. */

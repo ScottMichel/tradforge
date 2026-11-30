@@ -9,6 +9,7 @@ import { resxWriter } from "./writer.js";
 /** .NET resources (.resx). */
 export const resxFormat: FormatDescriptor = {
   id: "resx",
+  category: "apps",
   reader: resxReader,
   writer: resxWriter,
   extensions: [".resx"],

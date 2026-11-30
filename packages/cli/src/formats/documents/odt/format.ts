@@ -6,6 +6,7 @@ import { odtWriter } from "./writer.js";
 /** OpenDocument texts (.odt, LibreOffice Writer). */
 export const odtFormat: FormatDescriptor = {
   id: "odt",
+  category: "documents",
   reader: odtReader,
   writer: odtWriter,
   extensions: [".odt"],

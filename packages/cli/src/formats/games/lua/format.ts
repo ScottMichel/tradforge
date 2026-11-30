@@ -5,6 +5,7 @@ import { luaWriter } from "./writer.js";
 /** Lua scripts (.lua). */
 export const luaFormat: FormatDescriptor = {
   id: "lua",
+  category: "games",
   reader: luaReader,
   writer: luaWriter,
   extensions: [".lua"],

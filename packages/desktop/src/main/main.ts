@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { app, BrowserWindow, dialog } from "electron";
+import { historyFilePath } from "tradforge";
 import { registerBridge } from "./ipc.js";
 import { isSamePage, pageToLoad } from "./page.js";
 import { createWorkspace } from "./workspace.js";
@@ -42,7 +43,7 @@ function openWindow(): void {
 app
   .whenReady()
   .then(() => {
-    registerBridge(createWorkspace());
+    registerBridge(createWorkspace({ historyFile: historyFilePath() }));
     openWindow();
     // macOS keeps the application running without a window, and opens one again from the dock.
     app.on("activate", () => {

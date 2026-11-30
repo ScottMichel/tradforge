@@ -106,6 +106,41 @@ export interface BuiltView {
   readonly written: boolean;
 }
 
+/** One translated file of a project in the history. */
+export interface HistoryFileView {
+  /** Relative to the project folder, with "/" separators. */
+  readonly source: string;
+  readonly output: string;
+  readonly translated: number;
+  readonly untranslated: number;
+}
+
+/** A folder of a project in the history: "lua/shared/Translate" when folders hold nothing but one folder. */
+export interface HistoryFolderView {
+  readonly name: string;
+  readonly folders: readonly HistoryFolderView[];
+  readonly files: readonly HistoryFileView[];
+}
+
+export const HISTORY_CATEGORIES = ["games", "apps", "documents", "subtitles"] as const;
+export type HistoryCategory = (typeof HISTORY_CATEGORIES)[number];
+
+/** A project translated on this computer (by the application or the command line), as its last build left it. */
+export interface HistoryProjectView {
+  readonly root: string;
+  readonly sourceLanguage: string;
+  readonly targetLanguage: string;
+  readonly category: HistoryCategory;
+  /** ISO date of the last build. */
+  readonly lastBuilt: string;
+  readonly files: number;
+  readonly translated: number;
+  readonly total: number;
+  readonly complete: boolean;
+  /** The files, in their folders (the root has an empty name). */
+  readonly tree: HistoryFolderView;
+}
+
 /**
  * What went wrong, as a code the page words in the language of the interface. The detail is the technical message
  * (from the library, in English), shown under the explanation for those who need it.
@@ -124,6 +159,7 @@ export const ERROR_CODES = [
   "output-refused",
   "engine-unavailable",
   "memory-unreadable",
+  "history-unreadable",
   "unexpected",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
@@ -164,6 +200,8 @@ export interface Requests {
   review(root: string, source: string, target: string): Promise<EntryView>;
   /** Writes the translated files. */
   build(root: string, force: boolean): Promise<readonly BuiltView[]>;
+  /** What was already translated on this computer, newest first. */
+  history(): Promise<readonly HistoryProjectView[]>;
 }
 
 /** window.tradforge: every request answers an Outcome, plus two helpers that stay in the page. */

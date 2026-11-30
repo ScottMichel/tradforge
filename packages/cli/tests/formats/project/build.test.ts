@@ -70,8 +70,22 @@ describe("buildProject", () => {
   it("writes every translated file and reports what it did, sorted by output", async () => {
     const report = await buildProject(root, defaultConfig, memory);
     expect(report).toStrictEqual([
-      { source: "locales/en/ui.json", output: "locales/en/ui.fr.json", translated: 1, untranslated: 1, written: true },
-      { source: "lua/camp.lua", output: "out/fr/camp.lua", translated: 1, untranslated: 0, written: true },
+      {
+        source: "locales/en/ui.json",
+        format: "json",
+        output: "locales/en/ui.fr.json",
+        translated: 1,
+        untranslated: 1,
+        written: true,
+      },
+      {
+        source: "lua/camp.lua",
+        format: "lua",
+        output: "out/fr/camp.lua",
+        translated: 1,
+        untranslated: 0,
+        written: true,
+      },
     ]);
     expect(await read("locales/en/ui.fr.json")).toBe('{\n  "title": "Bienvenue",\n  "quit": "Quit"\n}\n');
     expect(await read("out/fr/camp.lua")).toBe('player:Say("Bienvenue au camp")\n');

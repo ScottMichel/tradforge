@@ -5,6 +5,7 @@ import { xcstringsWriter } from "./writer.js";
 /** Xcode string catalogs (.xcstrings). */
 export const xcstringsFormat: FormatDescriptor = {
   id: "xcstrings",
+  category: "apps",
   reader: xcstringsReader,
   writer: xcstringsWriter,
   extensions: [".xcstrings"],

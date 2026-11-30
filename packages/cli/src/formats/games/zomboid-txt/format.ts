@@ -7,6 +7,7 @@ import { pzWriter } from "./writer.js";
 /** Project Zomboid Build 41 translation tables (.txt). */
 export const zomboidFormat: FormatDescriptor = {
   id: "zomboid-txt",
+  category: "games",
   reader: pzReader,
   writer: pzWriter,
   extensions: [], // .txt is too generic: the tables are recognised by their path

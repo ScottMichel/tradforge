@@ -11,6 +11,7 @@ const BUILD_FOLDERS = /(?:^|\/)(?:coverage|dist|build|out|target|_site|public\/b
 /** HTML pages (.html, .htm). */
 export const htmlFormat: FormatDescriptor = {
   id: "html",
+  category: "documents",
   reader: htmlReader,
   writer: htmlWriter,
   extensions: [".html", ".htm"],

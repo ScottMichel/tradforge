@@ -7,6 +7,7 @@ import { iosStringsWriter } from "./writer.js";
 /** The .strings files of Apple platforms. */
 export const iosStringsFormat: FormatDescriptor = {
   id: "ios-strings",
+  category: "apps",
   reader: iosStringsReader,
   writer: iosStringsWriter,
   extensions: [".strings"],

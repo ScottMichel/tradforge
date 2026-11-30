@@ -30,4 +30,5 @@ export const api: Requests = {
   entries: (root) => unwrap(bridge().entries(root)),
   review: (root, source, target) => unwrap(bridge().review(root, source, target)),
   build: (root, force) => unwrap(bridge().build(root, force)),
+  history: () => unwrap(bridge().history()),
 };

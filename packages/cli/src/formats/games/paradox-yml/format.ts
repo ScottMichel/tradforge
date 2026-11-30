@@ -7,6 +7,7 @@ import { paradoxWriter } from "./writer.js";
 /** Paradox localisation files (.yml, Paradox dialect). */
 export const paradoxFormat: FormatDescriptor = {
   id: "paradox-yml",
+  category: "games",
   reader: paradoxReader,
   writer: paradoxWriter,
   extensions: [], // .yml is too generic: Paradox files are recognised by their name (ui_l_english.yml)

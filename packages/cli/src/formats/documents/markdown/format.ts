@@ -13,6 +13,7 @@ const PROJECT_FILES =
 /** Markdown documents (.md, .markdown). */
 export const markdownFormat: FormatDescriptor = {
   id: "markdown",
+  category: "documents",
   reader: markdownReader,
   writer: markdownWriter,
   extensions: [".md", ".markdown"],

@@ -7,6 +7,7 @@ import { arbWriter } from "./writer.js";
 /** Flutter's Application Resource Bundles (.arb). */
 export const arbFormat: FormatDescriptor = {
   id: "arb",
+  category: "apps",
   reader: arbReader,
   writer: arbWriter,
   extensions: [".arb"],

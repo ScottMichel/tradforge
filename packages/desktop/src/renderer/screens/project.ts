@@ -99,6 +99,11 @@ async function open(path: string): Promise<void> {
   }
 }
 
+/** Opens a project chosen elsewhere (the history), as if it had been dropped here. */
+export async function openProject(path: string): Promise<void> {
+  await open(path);
+}
+
 /** Called when the step is shown: the project may have changed in another step. */
 export async function enterProject(): Promise<void> {
   const project = currentProject();

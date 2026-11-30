@@ -8,6 +8,7 @@ import { xliffWriter } from "./writer.js";
 /** XLIFF 1.2 and 2.x (.xlf, .xliff). */
 export const xliffFormat: FormatDescriptor = {
   id: "xliff",
+  category: "apps",
   reader: xliffReader,
   writer: xliffWriter,
   extensions: [".xlf", ".xliff"],

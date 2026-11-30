@@ -8,12 +8,13 @@ import { byId, h, inside } from "./dom.js";
 import { UI_LANGUAGES } from "./i18n/catalog.js";
 import { currentLanguage, onLanguageChange, setLanguage, startLanguage, t } from "./i18n/index.js";
 import { setupBuild, translateBuild } from "./screens/build.js";
+import { enterHistory, translateHistory } from "./screens/history.js";
 import { enterProject, render as renderProject, setupProject } from "./screens/project.js";
 import { enterReview, render as renderReview, setupReview } from "./screens/review.js";
 import { enterSettings, refreshEngineStatus, setupSettings, translateSettings } from "./screens/settings.js";
 import { enterTranslate, setupTranslate, translateTranslate } from "./screens/translate.js";
 import { configuredRoot, currentProject, onProjectChange } from "./state.js";
-import { type Step, stepFromHash } from "./steps.js";
+import { PROJECT_STEPS, type Step, stepFromHash } from "./steps.js";
 import { engineLabel } from "./view.js";
 
 const ENTER: Readonly<Record<Step, () => Promise<void>>> = {
@@ -21,6 +22,7 @@ const ENTER: Readonly<Record<Step, () => Promise<void>>> = {
   settings: enterSettings,
   translate: enterTranslate,
   review: enterReview,
+  history: enterHistory,
 };
 
 /** Shows one screen and marks its step in the menu; the others stay in the page, hidden. */
@@ -31,9 +33,13 @@ function show(step: Step): void {
   }
   for (const section of document.querySelectorAll<HTMLElement>("section[data-step]")) {
     section.hidden = section.dataset.step !== step;
-    if (section.dataset.step !== "project") showNeedsProject(section);
+    if (isProjectStep(section.dataset.step)) showNeedsProject(section);
   }
   void ENTER[step]();
+}
+
+function isProjectStep(name: string | undefined): boolean {
+  return PROJECT_STEPS.some((step) => step === name);
 }
 
 /** The steps after the first one work on a project: without one, they say so instead of showing empty forms. */
@@ -113,12 +119,13 @@ onProjectChange((project) => {
 onLanguageChange(() => {
   renderProject(currentProject());
   for (const section of document.querySelectorAll<HTMLElement>("section[data-step]")) {
-    if (section.dataset.step !== "project") showNeedsProject(section);
+    if (isProjectStep(section.dataset.step)) showNeedsProject(section);
   }
   translateSettings();
   translateTranslate();
   if (configuredRoot() !== undefined) renderReview();
   translateBuild();
+  translateHistory();
   drawEngineStatus();
 });
 

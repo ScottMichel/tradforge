@@ -12,6 +12,7 @@ const TOOL_CONFIGURATION =
 /** JSON translation files (locales/en/ui.json, ui.en.json; also Project Zomboid Build 42). */
 export const jsonFormat: FormatDescriptor = {
   id: "json",
+  category: "apps",
   reader: jsonReader,
   writer: jsonWriter,
   extensions: [".json"],

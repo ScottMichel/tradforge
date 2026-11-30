@@ -36,3 +36,8 @@ export function splitDuration(ms: number): { readonly minutes: number; readonly 
   const minutes = Math.round(ms / 60_000);
   return { minutes, hours: Math.floor(minutes / 60), rest: String(minutes % 60).padStart(2, "0") };
 }
+
+/** A day as people write it in the language: "30 November 2026", "30 novembre 2026". */
+export function day(iso: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(iso));
+}

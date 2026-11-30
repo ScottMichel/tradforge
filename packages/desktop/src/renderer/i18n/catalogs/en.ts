@@ -1,4 +1,4 @@
-import type { ErrorCode } from "../../../shared/bridge.js";
+import type { ErrorCode, HistoryCategory } from "../../../shared/bridge.js";
 import { forms, languageName, number, splitDuration } from "../format.js";
 
 type Params = Readonly<Record<string, string>>;
@@ -140,6 +140,27 @@ export const en = {
   shownOf: (shown: number, total: number) =>
     `${number(shown)} texts shown out of ${number(total)}: refine the search to find the others.`,
 
+  // History
+  stepHistory: "History",
+  historyTitle: "Already translated",
+  historyIntro:
+    "Everything translated on this computer, with this application or the command line: a project appears here once its translated files are written.",
+  historyEmpty: "Nothing translated yet: write the translated files of a project, and it appears here.",
+  historyCategories: {
+    games: "Games",
+    apps: "Applications",
+    documents: "Documents",
+    subtitles: "Subtitles",
+  } satisfies Record<HistoryCategory, string>,
+  historyCounts: (files: number, translated: number, total: number, complete: boolean) =>
+    `${forms(files, "file", "files")} · ` +
+    (complete
+      ? `${forms(total, "text", "texts")}, all translated`
+      : `${number(translated)} of ${forms(total, "text translated", "texts translated")}`),
+  historyWhen: (day: string) => `last written ${day}`,
+  historyFiles: "Files",
+  historyOpen: "Open the project",
+
   // Errors
   technicalDetail: (detail: string) => `Technical detail: ${detail}`,
   errors: {
@@ -158,6 +179,7 @@ export const en = {
     "output-refused": () => "Writing was refused, to protect your files.",
     "engine-unavailable": () => "The translation engine cannot be used right now.",
     "memory-unreadable": () => "The translation memory (.tradforge/memory.json) could not be read.",
+    "history-unreadable": () => "The history of translations could not be read.",
     unexpected: () => "Something unexpected went wrong.",
   } satisfies Record<ErrorCode, (params: Params) => string>,
 };

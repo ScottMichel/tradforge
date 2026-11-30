@@ -1,4 +1,5 @@
 import type { SourceFormat } from "../core/config.js";
+import type { FormatCategory } from "../core/history.js";
 import type { PictureFile } from "../core/pictures.js";
 import type { BinaryReader, Reader } from "../core/reader.js";
 import type { PlaceholderSyntax } from "../core/validation/placeholders.js";
@@ -11,6 +12,8 @@ import type { DetectionContext, DetectionResult } from "./project/detection.js";
  */
 export interface FormatDescriptor {
   readonly id: SourceFormat;
+  /** The kind of project the format belongs to, to sort the history of translations. */
+  readonly category: FormatCategory;
   readonly reader: Reader | BinaryReader;
   readonly writer: Writer | BinaryWriter;
   /** File extensions, in lower case. Empty when the extension is too generic (.xml, .txt): detect looks at the path. */

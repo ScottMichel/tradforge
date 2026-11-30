@@ -14,6 +14,7 @@ const BUNDLE_NAME = /(?:^|[_.-])(?:messages|strings|labels|i18n|l10n|texts?|tran
 /** Java resource bundles (.properties). */
 export const propertiesFormat: FormatDescriptor = {
   id: "properties",
+  category: "apps",
   reader: propertiesReader,
   writer: propertiesWriter,
   extensions: [".properties"],
