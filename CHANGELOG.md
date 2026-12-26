@@ -5,6 +5,8 @@ All notable changes to tradforge are documented in this file. The format follows
 
 ## [Unreleased]
 
+## [0.65.0] - 2026-12-26
+
 ### Added
 
 - `pdf` format: PDF documents. Paragraphs, headings, list items and table cells are read from the structure tree of
