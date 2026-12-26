@@ -110,7 +110,11 @@ Italian (chosen in the menu), and so do its error messages. Its **History** scre
 translated on the computer, by kind of project (games, applications, documents, subtitles): one line per project
 folder, with its files as a tree to unfold.
 
-It is not published yet. To run it from the sources (after step 2 above):
+**Download it** from the [releases page](https://github.com/ScottMichel/tradforge/releases/latest): take
+`tradforge-x.y.z-portable.exe` (Windows), and the `.sha256` file next to it to check the download if you wish. The
+text of PDF pictures is translated by the command line only for now.
+
+To run it from the sources instead (after step 2 above):
 
 ```sh
 npm run desktop           # starts the application

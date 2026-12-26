@@ -118,7 +118,11 @@ ses messages d'erreur aussi. Son écran **Historique** liste tout ce qui a déj�
 type de projet (jeux, applications, documents, sous-titres) : une ligne par dossier de projet, et ses fichiers en
 arborescence à déplier.
 
-Elle n'est pas encore publiée. Pour la lancer depuis les sources (après l'étape 2 ci-dessus) :
+**Téléchargez-la** depuis la [page des versions](https://github.com/ScottMichel/tradforge/releases/latest) :
+prenez `tradforge-x.y.z-portable.exe` (Windows), et le fichier `.sha256` voisin pour vérifier le téléchargement si vous
+le souhaitez. Le texte des images des PDF n'est traduit pour l'instant que par la ligne de commande.
+
+Pour la lancer plutôt depuis les sources (après l'étape 2 ci-dessus) :
 
 ```sh
 npm run desktop           # lance l'application
